@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: virtual-threads-demo
+
+  # ─── Virtual Threads — Spring Boot 3.2+ ──────────────────────────────────────
+  # This single property configures Tomcat to handle each HTTP request
+  # on a new virtual thread instead of borrowing from a fixed thread pool.
+  # Result: effectively unlimited concurrency for I/O-bound request handlers.
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics,threaddump
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+
+logging:
+  level:
+    com.demo.vt: INFO
